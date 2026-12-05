@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5a1e2b">
+  <title>AS | Wedding Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><div class="brand-name">AS Wedding</div><div class="brand-tag">THE WEDDING PLANNER</div></div>
+        <button class="icon-btn sidebar-close" id="closeSidebar" aria-label="Close menu">×</button>
+      </div>
+      <div class="sidebar-welcome">
+        <span class="eyebrow">YOUR CELEBRATION, ORGANIZED</span>
+        <p>Har rasam, har taiyari,<br><em>sab kuch ek jagah.</em></p>
+      </div>
+      <nav class="nav-list" id="mainNav" aria-label="Main navigation">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-page="details"><span>♡</span> Wedding Details</button>
+        <button class="nav-link" data-page="timeline"><span>◷</span> Smart Timeline</button>
+        <div class="nav-label">FAMILY PLANNING</div>
+        <button class="nav-link" data-page="bride"><span>♧</span> Bride Side Checklist</button>
+        <button class="nav-link" data-page="groom"><span>♢</span> Groom Side Checklist</button>
+        <button class="nav-link" data-page="up-rituals"><span>❀</span> UP Wedding Rituals</button>
+        <button class="nav-link" data-page="bihar-rituals"><span>❀</span> Bihar Wedding Rituals</button>
+        <button class="nav-link" data-page="common"><span>▦</span> Common Wedding Tasks</button>
+        <div class="nav-label">STYLE & SHOPPING</div>
+        <button class="nav-link" data-page="outfits"><span>♧</span> Outfit Planner</button>
+        <button class="nav-link" data-page="colors"><span>◉</span> Outfit Color Planner</button>
+        <button class="nav-link" data-page="jewellery"><span>◇</span> Jewellery Planner</button>
+        <button class="nav-link" data-page="beauty"><span>✧</span> Makeup & Grooming</button>
+        <button class="nav-link" data-page="puja"><span>☼</span> Pooja Samagri</button>
+        <button class="nav-link" data-page="gifts"><span>♧</span> Gifts Planner</button>
+        <button class="nav-link" data-page="shopping"><span>🛍</span> Shopping Tracker</button>
+        <div class="nav-label">MANAGEMENT</div>
+        <button class="nav-link" data-page="budget"><span>₹</span> Budget Tracker</button>
+        <button class="nav-link" data-page="guests"><span>♙</span> Guest Management</button>
+        <button class="nav-link" data-page="family"><span>♧</span> Family Responsibilities</button>
+        <button class="nav-link" data-page="wedding-day"><span>♡</span> Wedding Day Checklist</button>
+        <button class="nav-link" data-page="post-wedding"><span>✦</span> Post-Wedding Checklist</button>
+        <button class="nav-link" data-page="custom"><span>＋</span> Custom Checklist</button>
+        <button class="nav-link" data-page="backup"><span>⇧</span> Backup & Restore</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="save-state"><span class="save-dot"></span><span id="saveStatus">All changes saved</span></div>
+        <small id="lastSaved">Saved locally on this device</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>AS Wedding</span><b>/</b><strong id="currentSection">Dashboard</strong></div>
+        <div class="top-actions">
+          <button class="top-pill" id="quickAdd"><span>＋</span> Add task</button>
+          <button class="avatar" id="openWeddingDetails" title="Wedding details">SS</button>
+        </div>
+      </header>
+      <div class="content-wrap">
+        <div id="pageContent" aria-live="polite"></div>
+        <footer class="app-footer">Made with <span>♥</span> by Anisha for S&A forever beginning · AS Wedding</footer>
+      </div>
+    </main>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="bottom-nav" id="bottomNav">
+    <button data-page="dashboard" class="active"><span>⌂</span>Home</button>
+    <button data-page="timeline"><span>◷</span>Timeline</button>
+    <button data-page="bride"><span>♡</span>Bride</button>
+    <button data-page="groom"><span>♢</span>Groom</button>
+    <button data-page="shopping"><span>▣</span>Manage</button>
+  </div>
+
+  <dialog id="recordDialog" class="modal">
+    <form id="recordForm" method="dialog">
+      <div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">WEDDING PLANNER</span><h2 id="modalTitle">Add item</h2></div><button type="button" class="icon-btn" id="closeModal">×</button></div>
+      <div id="modalFields" class="form-grid"></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save details</button></div>
+    </form>
+  </dialog>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
